@@ -8,9 +8,7 @@ from starlette.routing import Route
 
 ASSETS = Path(__file__).resolve().parent / "assets"
 FAVICON = ASSETS / "favicon.png"
-LINKS = b"""<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
-"""
+LINKS = b'<link rel="icon" href="/favicon.png">'
 
 
 async def icon(request):
@@ -39,8 +37,8 @@ class BookmarkHead:
                 headers = MutableHeaders(scope=start)
                 body = message.get("body", b"")
                 if (headers.get("content-type", "").startswith("text/html")
-                        and "content-encoding" not in headers and b"</head>" in body):
-                    message["body"] = body.replace(b"</head>", LINKS + b"</head>", 1)
+                        and "content-encoding" not in headers and b"<head>" in body):
+                    message["body"] = body.replace(b"<head>", b"<head>" + LINKS, 1)
                     if "content-length" in headers:
                         headers["content-length"] = str(int(headers["content-length"]) + len(LINKS))
                 await send(start)
