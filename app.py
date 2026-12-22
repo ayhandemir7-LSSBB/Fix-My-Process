@@ -8,6 +8,7 @@ import gradio as gr
 import requests
 from dotenv import load_dotenv
 
+import site_icons
 import ui_style as ui
 
 load_dotenv()
@@ -259,6 +260,7 @@ demo.queue(default_concurrency_limit=20)
 
 if __name__ == "__main__":
     # Render needs 0.0.0.0 and its PORT; Gradio 6 takes theme, css and js in launch()
-    demo.launch(server_name="0.0.0.0", server_port=int(os.getenv("PORT", 7860)),
+    demo.launch(favicon_path=str(site_icons.FAVICON), app_kwargs=site_icons.app_options(),
+                server_name="0.0.0.0", server_port=int(os.getenv("PORT", 7860)),
                 theme=ui.THEME,
                 css=ui.CSS, js=ui.FORCE_LIGHT_JS)
